@@ -1,1 +1,5 @@
-Welcome to the shopping-mall wiki!
+* API 명세
+* 테이블 구조
+* 기능 정리
+* 목표
+* 타임라인

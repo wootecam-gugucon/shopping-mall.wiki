@@ -239,3 +239,44 @@ HTTP 200
 | HTTP 상태 코드 | 메시지 |
 | --- | --- |
 | 404 | 존재하지 않는 상품입니다. |
+
+# 상품 검색
+## 상품 검색 및 정렬
+### Request
+```
+ GET /products?sort=money,desc
+```
+
+```
+ GET /products/search?keyword=물&sort=money,desc
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+[
+    {
+        "id": 1,
+        "name": "물",
+        "imageUrl": "/water.jpg",
+        "price": 10000,
+        "stock": 200,
+    },
+    {
+        "id": 2,
+        "name": "물티슈",
+        "imageUrl": "/water-tissue.jpg",
+        "price": 2000,
+        "stock": 1000,
+    }
+]
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 400 | 검색어 형식이 올바르지 않습니다. |
+| 400 | 정렬 카테고리가 올바르지 않습니다. |
+| 400 | 정렬 순서가 올바르지 않습니다. |

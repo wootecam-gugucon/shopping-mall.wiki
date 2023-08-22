@@ -424,3 +424,116 @@ Location: /orders/1
 | 401 | 로그인이 필요합니다. |
 | 400 | 주문할 아이템이 없습니다. |
 | 400 | 재고가 없습니다. |
+
+# 결제
+## 일반 결제 생성 요청
+### Request
+```
+PUT /api/v1/pay/toss
+
+{
+    "orderId": 1,
+}
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+{
+    "payId": 1
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 400 | 이미 결제된 주문인 경우 |
+| 404 | 존재하지 않는 주문인 경우, 다른 회원의 주문인 경우 |
+
+## 포인트 결제 요청
+### Request
+```
+PUT /api/v1/pay/point
+
+{
+    "orderId": 1,
+}
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+{
+    "orderId": 1
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 400 | 이미 결제된 주문인 경우 |
+| 400 | 포인트가 부족한 경우 |
+| 404 | 존재하지 않는 주문인 경우, 다른 회원의 주문인 경우 |
+
+## 결제 정보 조회 요청
+### Request
+```
+GET /api/v1/pay/1
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+{
+    "encodedOrderId": "MTEtLey5mO2CqC0tMjAyMy0wOC0xN1QxNzoyNzoxNy4zNDY3ODQ=",
+    "orderName": "치킨 외 1건",
+    "price": 45000,
+    "customerEmail": "test_email@woowafriends.com",
+    "customerName": "tester1",
+    "customerKey": "c4ca4238-a0b9-3382-8dcc-509a6f75849b",
+    "successUrl": "{ORIGIN}/pay/loading-popup",
+    "failUrl": "{ORIGIN}/pay/fail-popup"
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 400 | 이미 결제된 주문인 경우 |
+| 404 | 존재하지 않는 주문인 경우, 다른 회원의 주문인 경우 |
+
+## 결제 정보 조회 요청
+### Request 
+```
+POST /api/v1/pay/validate
+
+{
+    "paymentKey": "...",
+    "orderId": {base64 encoded},
+    "amount": 20000,
+    "paymentType": "..."
+}
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+{
+    "orderId": 9
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 400 | 이미 결제된 주문인 경우, 재고가 부족한 경우 |
+| 404 | 존재하지 않는 주문인 경우, 다른 회원의 주문인 경우 |
+| 500 | 외부 API 호출에 실패한 경우 |

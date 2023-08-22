@@ -280,3 +280,147 @@ HTTP 200
 | 400 | 검색어 형식이 올바르지 않습니다. |
 | 400 | 정렬 카테고리가 올바르지 않습니다. |
 | 400 | 정렬 순서가 올바르지 않습니다. |
+
+# 주문
+## 주문 전체 내역 조회
+### Request
+```
+GET /orders
+Authorization: Bearer {Jwt}
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+[
+    {
+        "id": 2,
+        "totalPrice": 27000
+        "items": [
+            {
+                "id": 3,
+                "name": "책",
+                "imageUrl": "/book.jpg",
+                "price": 15000,
+                "quantity": 1,
+            },
+            {
+                "id": 4,
+                "name": "마우스",
+                "imageUrl": "/mouse.jpg",
+                "price": 12000,
+                "quantity": 1,
+            }
+        ]
+    },
+    {
+        "id": 1,
+        "totalPrice": 26000
+        "items": [
+            {
+                "id": 1,
+                "name": "물",
+                "imageUrl": "/water.jpg",
+                "price": 10000,
+                "quantity": 2,
+            },
+            {
+                "id": 2,
+                "name": "물티슈",
+                "imageUrl": "/water-tissue.jpg",
+                "price": 2000,
+                "quantity": 3,
+            }
+        ]
+    },
+]
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 401 | 로그인이 필요합니다. |
+
+## 주문 세부 내역 조회
+### Request
+```
+GET /orders/1
+Authorization: Bearer {Jwt}
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+{
+    "id": 1,
+    "totalPrice": 26000
+    "items": [
+        {
+            "id": 1,
+            "name": "물",
+            "imageUrl": "/water.jpg",
+            "price": 10000,
+            "quantity": 2,
+        },
+        {
+            "id": 2,
+            "name": "물티슈",
+            "imageUrl": "/water-tissue.jpg",
+            "price": 2000,
+            "quantity": 3,
+        }
+    ]
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 401 | 로그인이 필요합니다. |
+| 404 | 존재하지 않는 주문 내역입니다. |
+
+## 주문 요청
+### Request
+```
+POST /orders
+Authorization: Bearer {Jwt}
+```
+
+### Response
+#### Success
+```
+HTTP 201
+Location: /orders/1
+
+{
+    "id": 1,
+    "totalPrice": 26000
+    "items": [
+        {
+            "id": 1,
+            "name": "물",
+            "imageUrl": "/water.jpg",
+            "price": 10000,
+            "quantity": 2,
+        },
+        {
+            "id": 2,
+            "name": "물티슈",
+            "imageUrl": "/water-tissue.jpg",
+            "price": 2000,
+            "quantity": 3,
+        }
+    ]
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 401 | 로그인이 필요합니다. |
+| 400 | 주문할 아이템이 없습니다. |
+| 400 | 재고가 없습니다. |

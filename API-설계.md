@@ -587,6 +587,8 @@ HTTP 201
 
 ### Response
 ```
+HTTP 200
+
 {
     rateCount: 15
     averageScore: 3.2

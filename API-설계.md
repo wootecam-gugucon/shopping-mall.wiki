@@ -75,4 +75,112 @@ HTTP 200
 | 401 | 로그인이 필요합니다. |
 | 400 | 유효하지 않은 요청입니다. |
 
+# 장바구니
+## 장바구니 조회
+### Request
+```
+GET /cart/items
+Authorization: Bearer {Jwt}
+```
 
+### Response
+#### Success
+```
+HTTP 200
+
+[
+    {
+        "id": 1,
+        "name": "물",
+        "imageUrl": "/water.jpg",
+        "quantity": 2,
+    },
+    {
+        "id": 2,
+        "name": "컴퓨터",
+        "imageUrl": "/computer.jpg",
+        "quantity": 1,
+    }
+]
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 401 | 로그인이 필요합니다. |
+
+## 장바구니에 아이템 추가
+### Request
+```
+POST /cart/items
+Authorization: Bearer {Jwt}
+
+{
+    "productId": 1,
+    "quantity": 1
+}
+```
+
+### Response
+#### Success
+```
+HTTP 200
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 401 | 로그인이 필요합니다. |
+| 404 | 존재하지 않는 상품입니다. |
+| 400 | 추가 수량은 1 이상이어야 합니다. |
+
+## 장바구니 아이템 수량 변경
+### Request
+```
+PATCH /cart/items/1
+Authorization: Bearer {Jwt}
+
+{
+    "quantity": 5
+}
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+{
+    "id": 1,
+    "name": "컴퓨터",
+    "imageUrl": "/computer.jpg",
+    "quantity": 5,
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 | 비고 |
+| --- | --- | --- |
+| 401 | 로그인이 필요합니다. |  |
+| 404 | 존재하지 않는 상품입니다. | 타인의 장바구니 아이템에 접근할 때, 존재하지 않는 아이템에 접근할 때 |
+| 400 | 추가 수량은 1 이상이어야 합니다. |  |
+
+## 장바구니 아이템 삭제
+### Request
+```
+DELETE /cart/items/1
+Authorization: Bearer {Jwt}
+```
+
+### Response
+
+#### Success
+```
+HTTP 204
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 | 비고 |
+| --- | --- | --- |
+| 401 | 로그인이 필요합니다. |  |
+| 404 | 존재하지 않는 상품입니다. | 타인의 장바구니 아이템에 접근할 때, 존재하지 않는 아이템에 접근할 때 |

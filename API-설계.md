@@ -184,3 +184,58 @@ HTTP 204
 | --- | --- | --- |
 | 401 | 로그인이 필요합니다. |  |
 | 404 | 존재하지 않는 상품입니다. | 타인의 장바구니 아이템에 접근할 때, 존재하지 않는 아이템에 접근할 때 |
+
+# 상품 관리
+## 상품 전체 목록 조회
+### Request
+```
+GET /products
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+[
+    {
+        "id": 1,
+        "name": "물",
+        "imageUrl": "/water.jpg",
+        "price": 10000,
+        "stock": 200,
+    },
+    {
+        "id": 2,
+        "name": "컴퓨터",
+        "imageUrl": "/computer.jpg",
+        "price": 2000000,
+        "stock": 15
+    }
+]
+```
+
+## 상품 상세 목록 조회
+### Request
+```
+GET /products/1
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+{
+    "id": 1,
+    "name": "물",
+    "imageUrl": "/water.jpg",
+    "price": 10000,
+    "stock": 200
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 404 | 존재하지 않는 상품입니다. |

@@ -554,6 +554,12 @@ HTTP 200
 ```
 POST /api/v1/rate
 Authorization: Bearer {Jwt}
+
+
+{
+    "orderItemId": 1
+    "score": 5
+}
 ```
 
 ### Response

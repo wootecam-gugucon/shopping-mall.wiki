@@ -2,11 +2,11 @@
 ## 회원가입
 ### Request
 ```
-POST /signup
+POST /api/v1/signup
 
 {
     "password": "password",
-    "passwordCheck": "passwo",
+    "passwordCheck": "password",
     "email": "admin@email.com",
     "nickname": "어드민"
 }
@@ -30,7 +30,7 @@ HTTP 201
 ## 로그인
 ### Request
 ```
-POST /login
+POST /api/v1/login
 
 {
     "password": "password",
@@ -44,7 +44,7 @@ POST /login
 HTTP 200 
 
 {
-    "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjcyNjUyMzAwLCJleHAiOjE2NzI2NTU5MDAsInJvbGVzIjpbIlJPTEVfQURNSU4iLCJST0xFX0FETUlOIl19.uaUXk5GkqB6QE_qlZisk3RZ3fL74zDADqbJl6LoLkSc"
+    "accessToken": "{Jwt}"
 }
 ```
 
@@ -55,31 +55,11 @@ HTTP 200
 | 400 | 이메일 항목이 존재해야 합니다. |
 | 400 | 비밀번호 항목이 존재해야 합니다. |
 
-## 로그아웃
-### Request
-
-```
-POST /logout
-Authorization: Bearer {Jwt}
-```
-
-### Response
-#### Success
-```
-HTTP 200 
-```
-
-#### Fail
-| HTTP 상태 코드 | 메시지 |
-| --- | --- |
-| 401 | 로그인이 필요합니다. |
-| 400 | 유효하지 않은 요청입니다. |
-
 # 장바구니
 ## 장바구니 조회
 ### Request
 ```
-GET /cart/items
+GET /api/v1/cart/items
 Authorization: Bearer {Jwt}
 ```
 
@@ -90,16 +70,21 @@ HTTP 200
 
 [
     {
-        "id": 1,
+        "cartItemId": 1,
         "name": "물",
-        "imageUrl": "/water.jpg",
+        "imageFileName": "/water.jpg",
+        "price": 10000,
         "quantity": 2,
+        "soldOut": false,
     },
     {
         "id": 2,
         "name": "컴퓨터",
         "imageUrl": "/computer.jpg",
         "quantity": 1,
+        "price": 10000,
+        "quantity": 2,
+        "soldOut": false,
     }
 ]
 ```
@@ -112,12 +97,11 @@ HTTP 200
 ## 장바구니에 아이템 추가
 ### Request
 ```
-POST /cart/items
+POST /api/v1/cart/items
 Authorization: Bearer {Jwt}
 
 {
     "productId": 1,
-    "quantity": 1
 }
 ```
 
@@ -137,7 +121,7 @@ HTTP 200
 ## 장바구니 아이템 수량 변경
 ### Request
 ```
-PATCH /cart/items/1
+PATCH /api/v1/cart/items/{cartItemId}
 Authorization: Bearer {Jwt}
 
 {
@@ -149,13 +133,6 @@ Authorization: Bearer {Jwt}
 #### Success
 ```
 HTTP 200
-
-{
-    "id": 1,
-    "name": "컴퓨터",
-    "imageUrl": "/computer.jpg",
-    "quantity": 5,
-}
 ```
 
 #### Fail
@@ -168,12 +145,11 @@ HTTP 200
 ## 장바구니 아이템 삭제
 ### Request
 ```
-DELETE /cart/items/1
+DELETE /cart/items/{cartItemId}
 Authorization: Bearer {Jwt}
 ```
 
 ### Response
-
 #### Success
 ```
 HTTP 204
@@ -189,7 +165,7 @@ HTTP 204
 ## 상품 전체 목록 조회
 ### Request
 ```
-GET /products
+GET /api/v1/products
 ```
 
 ### Response
@@ -201,14 +177,14 @@ HTTP 200
     {
         "id": 1,
         "name": "물",
-        "imageUrl": "/water.jpg",
+        "imageFileName": "/water.jpg",
         "price": 10000,
         "stock": 200,
     },
     {
         "id": 2,
         "name": "컴퓨터",
-        "imageUrl": "/computer.jpg",
+        "imageFileName": "/computer.jpg",
         "price": 2000000,
         "stock": 15
     }
@@ -218,7 +194,7 @@ HTTP 200
 ## 상품 상세 목록 조회
 ### Request
 ```
-GET /products/1
+GET /api/v1/products/{productId}
 ```
 
 ### Response
@@ -229,7 +205,7 @@ HTTP 200
 {
     "id": 1,
     "name": "물",
-    "imageUrl": "/water.jpg",
+    "imageFileName": "/water.jpg",
     "price": 10000,
     "stock": 200
 }
@@ -243,12 +219,9 @@ HTTP 200
 # 상품 검색
 ## 상품 검색 및 정렬
 ### Request
-```
- GET /products?sort=money,desc
-```
 
 ```
- GET /products/search?keyword=물&sort=money,desc
+ GET /api/v1/products/search?keyword=물&sort=money,desc
 ```
 
 ### Response
@@ -260,14 +233,14 @@ HTTP 200
     {
         "id": 1,
         "name": "물",
-        "imageUrl": "/water.jpg",
+        "imageFileName": "/water.jpg",
         "price": 10000,
         "stock": 200,
     },
     {
         "id": 2,
         "name": "물티슈",
-        "imageUrl": "/water-tissue.jpg",
+        "imageFileName": "/water-tissue.jpg",
         "price": 2000,
         "stock": 1000,
     }
@@ -285,7 +258,7 @@ HTTP 200
 ## 주문 전체 내역 조회
 ### Request
 ```
-GET /orders
+GET /api/v1/order-history
 Authorization: Bearer {Jwt}
 ```
 
@@ -296,40 +269,38 @@ HTTP 200
 
 [
     {
-        "id": 2,
-        "totalPrice": 27000
-        "items": [
+        "orderId": 2,
+        "orderItems": [
             {
                 "id": 3,
                 "name": "책",
-                "imageUrl": "/book.jpg",
+                "imageFileName": "/book.jpg",
                 "price": 15000,
                 "quantity": 1,
             },
             {
                 "id": 4,
                 "name": "마우스",
-                "imageUrl": "/mouse.jpg",
+                "imageFileName": "/mouse.jpg",
                 "price": 12000,
                 "quantity": 1,
             }
         ]
     },
     {
-        "id": 1,
-        "totalPrice": 26000
-        "items": [
+        "orderId": 1,
+        "orderItems": [
             {
                 "id": 1,
                 "name": "물",
-                "imageUrl": "/water.jpg",
+                "imageFileName": "/water.jpg",
                 "price": 10000,
                 "quantity": 2,
             },
             {
                 "id": 2,
                 "name": "물티슈",
-                "imageUrl": "/water-tissue.jpg",
+                "imageFileName": "/water-tissue.jpg",
                 "price": 2000,
                 "quantity": 3,
             }
@@ -346,7 +317,7 @@ HTTP 200
 ## 주문 세부 내역 조회
 ### Request
 ```
-GET /orders/1
+GET /api/v1/order/{orderId}
 Authorization: Bearer {Jwt}
 ```
 
@@ -356,20 +327,21 @@ Authorization: Bearer {Jwt}
 HTTP 200
 
 {
-    "id": 1,
-    "totalPrice": 26000
-    "items": [
+    "orderId": 1,
+    "orderName": "물 외 1건",
+    "totalPrice": 26000,
+    "orderItems": [
         {
             "id": 1,
             "name": "물",
-            "imageUrl": "/water.jpg",
+            "imageFileName": "/water.jpg",
             "price": 10000,
             "quantity": 2,
         },
         {
             "id": 2,
             "name": "물티슈",
-            "imageUrl": "/water-tissue.jpg",
+            "imageFileName": "/water-tissue.jpg",
             "price": 2000,
             "quantity": 3,
         }
@@ -386,7 +358,7 @@ HTTP 200
 ## 주문 요청
 ### Request
 ```
-POST /orders
+POST /api/v1/order
 Authorization: Bearer {Jwt}
 ```
 
@@ -394,28 +366,7 @@ Authorization: Bearer {Jwt}
 #### Success
 ```
 HTTP 201
-Location: /orders/1
-
-{
-    "id": 1,
-    "totalPrice": 26000
-    "items": [
-        {
-            "id": 1,
-            "name": "물",
-            "imageUrl": "/water.jpg",
-            "price": 10000,
-            "quantity": 2,
-        },
-        {
-            "id": 2,
-            "name": "물티슈",
-            "imageUrl": "/water-tissue.jpg",
-            "price": 2000,
-            "quantity": 3,
-        }
-    ]
-}
+Location: /order/1
 ```
 
 #### Fail
@@ -425,14 +376,15 @@ Location: /orders/1
 | 400 | 주문할 아이템이 없습니다. |
 | 400 | 재고가 없습니다. |
 
-# 결제
-## 일반 결제 생성 요청
+## 주문 결제 요청
 ### Request
 ```
-PUT /api/v1/pay/toss
+PUT /api/v1/order
+Authorization: Bearer {Jwt}
 
 {
     "orderId": 1,
+    "payType": "POINT"
 }
 ```
 
@@ -440,22 +392,22 @@ PUT /api/v1/pay/toss
 #### Success
 ```
 HTTP 200
-
-{
-    "payId": 1
-}
 ```
 
 #### Fail
 | HTTP 상태 코드 | 메시지 |
 | --- | --- |
-| 400 | 이미 결제된 주문인 경우 |
-| 404 | 존재하지 않는 주문인 경우, 다른 회원의 주문인 경우 |
+| 401 | 로그인이 필요합니다. |
+| 400 | 주문할 아이템이 없습니다. |
+| 400 | 재고가 없습니다. |
+| 400 | 주문 상태가 올바르지 않습니다. |
+| 404 | 존재하지 않는 주문입니다. |
 
+# 결제
 ## 포인트 결제 요청
 ### Request
 ```
-PUT /api/v1/pay/point
+POST /api/v1/pay/point
 
 {
     "orderId": 1,
@@ -479,10 +431,36 @@ HTTP 200
 | 400 | 포인트가 부족한 경우 |
 | 404 | 존재하지 않는 주문인 경우, 다른 회원의 주문인 경우 |
 
-## 결제 정보 조회 요청
+## 토스 결제 요청
 ### Request
 ```
-GET /api/v1/pay/1
+POST /api/v1/pay/toss
+
+{
+    "orderId": 1
+}
+```
+
+### Response
+#### Success
+```
+HTTP 200
+
+{
+    "orderId": 1
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 400 | 이미 결제된 주문인 경우 |
+| 404 | 존재하지 않는 주문인 경우, 다른 회원의 주문인 경우 |
+
+## 토스 결제 정보 조회 요청
+### Request
+```
+GET /api/v1/pay/toss?orderId={orderId}
 ```
 
 ### Response
@@ -508,10 +486,10 @@ HTTP 200
 | 400 | 이미 결제된 주문인 경우 |
 | 404 | 존재하지 않는 주문인 경우, 다른 회원의 주문인 경우 |
 
-## 결제 정보 조회 요청
+## 토스 결제 정보 승인 요청
 ### Request 
 ```
-POST /api/v1/pay/validate
+POST /api/v1/pay/toss
 
 {
     "paymentKey": "...",
@@ -564,7 +542,7 @@ HTTP 200
 ## 별점 생성
 ### Request
 ```
- POST /api/rate/
+POST /api/v1/rate
 ```
 
 ### Response
@@ -582,7 +560,7 @@ HTTP 201
 ## 별점 조회
 ### Request
 ```
- GET /api/rate/product/{productId}
+ GET /api/v1/rate/product/{productId}
 ```
 
 ### Response
@@ -590,8 +568,8 @@ HTTP 201
 HTTP 200
 
 {
-    rateCount: 15
-    averageScore: 3.2
+    "rateCount": 15
+    "averageScore": 3.2
 }
 ```
 
@@ -599,3 +577,23 @@ HTTP 200
 | HTTP 상태 코드 | 메시지 |
 | --- | --- |
 | 404 | 존재하지 않는 상품입니다 |
+
+## 사용자의 주문 상품 별점 조회
+### Request
+```
+ GET /api/v1/rate/orderItem/{orderItemId}
+```
+
+### Response
+```
+HTTP 200
+
+{
+    "score": 5
+}
+```
+
+#### Fail
+| HTTP 상태 코드 | 메시지 |
+| --- | --- |
+| 404 | 별점 정보가 존재하지 않습니다. |

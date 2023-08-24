@@ -548,6 +548,22 @@ HTTP 200
 | --- | --- |
 | 400 | 포인트 충전 값은 0보다 커야 합니다. |
 
+## 포인트 조회 요청
+### Request
+```
+GET /api/v1/point
+Authorization: Bearer {Jwt}
+```
+
+### Response
+#### Success
+```
+HTTP 200
+{
+    point: 1000
+}
+```
+
 # 별점 리뷰
 ## 별점 생성
 ### Request

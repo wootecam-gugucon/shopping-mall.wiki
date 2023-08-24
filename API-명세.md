@@ -413,6 +413,7 @@ HTTP 200
 ### Request
 ```
 POST /api/v1/pay/point
+Authorization: Bearer {Jwt}
 
 {
     "orderId": 1,
@@ -440,6 +441,7 @@ HTTP 200
 ### Request
 ```
 POST /api/v1/pay/toss
+Authorization: Bearer {Jwt}
 
 {
     "orderId": 1
@@ -466,6 +468,7 @@ HTTP 200
 ### Request
 ```
 GET /api/v1/pay/toss?orderId={orderId}
+Authorization: Bearer {Jwt}
 ```
 
 ### Response
@@ -495,6 +498,7 @@ HTTP 200
 ### Request 
 ```
 POST /api/v1/pay/toss
+Authorization: Bearer {Jwt}
 
 {
     "paymentKey": "...",
@@ -526,6 +530,7 @@ HTTP 200
 ### Request
 ```
 PUT /api/v1/point
+Authorization: Bearer {Jwt}
 
 {
     "point": 10000,
@@ -548,6 +553,7 @@ HTTP 200
 ### Request
 ```
 POST /api/v1/rate
+Authorization: Bearer {Jwt}
 ```
 
 ### Response
@@ -565,7 +571,7 @@ HTTP 201
 ## 별점 조회
 ### Request
 ```
- GET /api/v1/rate/product/{productId}
+GET /api/v1/rate/product/{productId}
 ```
 
 ### Response
@@ -586,7 +592,8 @@ HTTP 200
 ## 사용자의 주문 상품 별점 조회
 ### Request
 ```
- GET /api/v1/rate/orderItem/{orderItemId}
+GET /api/v1/rate/orderItem/{orderItemId}
+Authorization: Bearer {Jwt}
 ```
 
 ### Response

@@ -61,3 +61,7 @@
  <li><a href="https://github.com/wootecam-gugucon/shopping-mall/wiki/%ED%8C%80-%EA%B5%AC%EA%B5%AC%EC%BD%98%EC%9D%98-%EA%B0%9C%EB%B0%9C-%EB%AC%B8%ED%99%94-%F0%9F%92%83">팀 구구콘의 개발 문화</a></li>
  <li><a href="https://github.com/wootecam-gugucon/shopping-mall/wiki/%EB%AA%A9%ED%91%9C">목표</a></li>
 </ul>
+<h2>성능 테스트</h2>
+<ul>
+ <li><a href="https://github.com/wootecam-gugucon/shopping-mall/wiki/%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4">시나리오</a></li>
+</ul>

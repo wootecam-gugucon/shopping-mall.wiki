@@ -227,7 +227,9 @@ HTTP 200
 ### Request
 
 ```
- GET /api/v1/products/search?keyword=물&sort=money,desc
+ GET /api/v1/products/search?keyword=물&sort=price,desc
+ or
+ GET /api/v1/products/search?keyword=물&sort=rate,desc&birthYearRange=THIRTIES&Gender=MALE
 ```
 
 ### Response
